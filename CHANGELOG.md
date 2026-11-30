@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.2.6](https://github.com/MapColonies/app-shared/compare/v0.2.5...v0.2.6) (2026-11-30)
+
+
+### Bug Fixes
+
+* add missing descriptions ([5f1111c](https://github.com/MapColonies/app-shared/commit/5f1111c5952cc2a6ea583f9fbd6e946fadbde259))
+
 ### [0.2.5](https://github.com/MapColonies/app-shared/compare/v0.2.4...v0.2.5) (2026-11-25)
 
 
