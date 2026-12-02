@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.2.8](https://github.com/MapColonies/app-shared/compare/v0.2.7...v0.2.8) (2026-12-02)
+
+
+### Bug Fixes
+
+* basemap supported imagery protocols type ([#27](https://github.com/MapColonies/app-shared/issues/27)) ([76aa9d7](https://github.com/MapColonies/app-shared/commit/76aa9d78b7f85e6d6fb4d06e7c06bb38b6c178d7))
+
 ### [0.2.7](https://github.com/MapColonies/app-shared/compare/v0.2.6...v0.2.7) (2026-12-02)
 
 
