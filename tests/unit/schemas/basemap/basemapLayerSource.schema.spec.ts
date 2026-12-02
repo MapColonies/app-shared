@@ -11,18 +11,35 @@ import {
 describe('RasterUniquenessSchema', () => {
   it.each([
     ['a full uniqueness', { productId: '12345', productType: 'Orthophoto' }],
-    ['an empty object', {}],
-    ['a null productId', { productId: null, productType: 'Orthophoto' }],
     ['an unrecognized productType - not validated against ProductType at this boundary', { productId: '12345', productType: 'NotARealProductType' }],
   ])('accepts %s', (_label, value) => {
     expect(RasterUniquenessSchema.safeParse(value).success).toBe(true);
   });
+
+  it.each([
+    ['an empty object', {}],
+    ['a null productId', { productId: null, productType: 'Orthophoto' }],
+    ['a missing productId', { productType: 'Orthophoto' }],
+    ['a null productType', { productId: '12345', productType: null }],
+    ['a missing productType', { productId: '12345' }],
+  ])('rejects %s', (_label, value) => {
+    expect(RasterUniquenessSchema.safeParse(value).success).toBe(false);
+  });
 });
 
 describe('BasemapLayerSourceInputSchema', () => {
-  it('accepts a CATALOG_RESOURCE source with empty uniqueness', () => {
-    const result = BasemapLayerSourceInputSchema.safeParse({ type: SourceType.CATALOG_RESOURCE, domain: Domain.RASTER, uniqueness: {} });
+  it('accepts a CATALOG_RESOURCE source with a full uniqueness', () => {
+    const result = BasemapLayerSourceInputSchema.safeParse({
+      type: SourceType.CATALOG_RESOURCE,
+      domain: Domain.RASTER,
+      uniqueness: { productId: '12345', productType: 'Orthophoto' },
+    });
     expect(result.success).toBe(true);
+  });
+
+  it('rejects a CATALOG_RESOURCE source with empty uniqueness', () => {
+    const result = BasemapLayerSourceInputSchema.safeParse({ type: SourceType.CATALOG_RESOURCE, domain: Domain.RASTER, uniqueness: {} });
+    expect(result.success).toBe(false);
   });
 
   it('accepts an EXTERNAL source with provider-specific keys nested under extras', () => {
@@ -59,7 +76,7 @@ describe('createBasemapLayerSourceOutputSchema - write source plus resolution st
       domain: Domain.RASTER,
       uniqueness: { productId: '1', productType: 'Orthophoto' },
       status: ResourceResolutionStatus.RESOLVED,
-      layer: { id: 'record-1' },
+      layer: { id: 'record-1', productId: '1', productType: 'Orthophoto' },
       capabilities: { id: 'cap-1' },
     });
     expect(result.success).toBe(true);
@@ -69,7 +86,7 @@ describe('createBasemapLayerSourceOutputSchema - write source plus resolution st
     const result = schema.safeParse({
       type: SourceType.CATALOG_RESOURCE,
       domain: Domain.RASTER,
-      uniqueness: {},
+      uniqueness: { productId: '1', productType: 'Orthophoto' },
       status: ResourceResolutionStatus.UNRESOLVED,
       layer: null,
       capabilities: null,
@@ -90,7 +107,7 @@ describe('createBasemapLayerSourceOutputSchema - write source plus resolution st
     const result = schema.safeParse({
       type: SourceType.CATALOG_RESOURCE,
       domain: Domain.RASTER,
-      uniqueness: {},
+      uniqueness: { productId: '1', productType: 'Orthophoto' },
       status: ResourceResolutionStatus.RESOLVED,
       layer: null,
       capabilities: null,

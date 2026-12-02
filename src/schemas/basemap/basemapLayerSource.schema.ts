@@ -6,11 +6,11 @@ import { ResourceResolutionStatus } from '../../enums/basemap/resourceResolution
 
 export const RasterUniquenessSchema = z
   .object({
-    productId: z.string().nullish().describe('Raster catalog product id'),
-    productType: z.string().nullish().describe('Raster product type (wire values as in @map-colonies/types, e.g. Orthophoto)'),
+    productId: z.string().describe('Raster catalog product id'),
+    productType: z.string().describe('Raster product type (wire values as in @map-colonies/types, e.g. Orthophoto)'),
   })
   .describe(
-    'Identifies a raster catalog product by productId + productType. This is also the persisted/portable identity - there is no environment-specific id. Both fields are optional: a missing, empty or unknown value is accepted.'
+    'Identifies a raster catalog product by productId + productType. This is also the persisted/portable identity - there is no environment-specific id.'
   );
 export type RasterUniqueness = z.infer<typeof RasterUniquenessSchema>;
 
