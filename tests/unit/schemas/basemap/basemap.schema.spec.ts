@@ -7,7 +7,7 @@ import { BasemapWriteInputSchema, PersistedBasemapSchema, createBasemapSchema } 
 function baseInput(): Record<string, unknown> {
   return {
     name: 'Satellite Europe',
-    thumbnail: { url: 'https://example.com/thumb.png', width: 128, height: 128 },
+    thumbnail: { url: 'https://example.com/thumb.png' },
     isCurrent: false,
     isForPreview: false,
     layers: [
@@ -45,12 +45,7 @@ describe('BasemapWriteInputSchema', () => {
   });
 
   it('rejects an empty thumbnail url', () => {
-    const input = { ...baseInput(), thumbnail: { url: '', width: 128, height: 128 } };
-    expect(BasemapWriteInputSchema.safeParse(input).success).toBe(false);
-  });
-
-  it('rejects a thumbnail with the wrong dimensions', () => {
-    const input = { ...baseInput(), thumbnail: { url: 'https://example.com/t.png', width: 256, height: 256 } };
+    const input = { ...baseInput(), thumbnail: { url: '' } };
     expect(BasemapWriteInputSchema.safeParse(input).success).toBe(false);
   });
 
@@ -89,7 +84,12 @@ describe('createBasemapSchema', () => {
       layers: [
         {
           ...catalogLayer,
-          source: { ...catalogLayer.source, status: ResourceResolutionStatus.RESOLVED, layer: { id: 'record-1' }, capabilities: { id: 'cap-1' } },
+          source: {
+            ...catalogLayer.source,
+            status: ResourceResolutionStatus.RESOLVED,
+            layer: { id: 'record-1', productId: '1', productType: 'Orthophoto' },
+            capabilities: { id: 'cap-1' },
+          },
         },
         { ...externalLayer, source: { ...externalLayer.source, status: ResourceResolutionStatus.RESOLVED } },
       ],

@@ -2,15 +2,18 @@
 import { z } from 'zod';
 import { type BasemapLayerSourceOutput, BasemapLayerSourceInputSchema, createBasemapLayerSourceOutputSchema } from './basemapLayerSource.schema';
 
-const THUMBNAIL_DIMENSION_PIXELS = 128;
 const MIN_OPACITY = 0;
 const MAX_OPACITY = 1;
 const MIN_ORDER = 0;
 
 const BasemapLayerBaseSchema = z.object({
   id: z.string(),
-  order: z.number().int().min(MIN_ORDER),
-  opacity: z.number().min(MIN_OPACITY).max(MAX_OPACITY),
+  order: z
+    .number()
+    .int()
+    .min(MIN_ORDER)
+    .describe("Zero-based rendering order of this layer among the Basemap's layers; lower values render first (bottom)."),
+  opacity: z.number().min(MIN_OPACITY).max(MAX_OPACITY).describe('Layer opacity, from 0 (fully transparent) to 1 (fully opaque).'),
   shouldBeUsedInModelDraping: z.boolean().optional().describe('Only meaningful for layer sources eligible for 3D model draping.'),
 });
 
@@ -19,8 +22,6 @@ export const BasemapThumbnailSchema = z
     url: z.string().refine((value) => value.trim().length > 0, {
       message: 'thumbnail.url must not be empty - upload a thumbnail via POST /basemaps/thumbnails first',
     }),
-    width: z.literal(THUMBNAIL_DIMENSION_PIXELS),
-    height: z.literal(THUMBNAIL_DIMENSION_PIXELS),
   })
   .describe(
     'A persisted thumbnail reference. The binary image itself lives in data-service (uploaded via catalog-web-app-bff); only its URL is part of the Basemap configuration.'
