@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { Domain } from '@map-colonies/types';
 import { SourceType } from '../../enums/common/metadata/sourceType';
 import { ResourceResolutionStatus } from '../../enums/basemap/resourceResolutionStatus';
+import { BASEMAP_SUPPORTED_PROTOCOLS } from '../../enums/basemap/imageryProtocolType';
 
 export const RasterUniquenessSchema = z
   .object({
@@ -19,7 +20,7 @@ export const ExternalLayerDetailsSchema = z
     protocol: z
       .string()
       .describe(
-        'Serving protocol of an external layer. The supported values come from the shared imagery protocol list (WMS, WMTS, XYZ, OSM, MAPBOX_STYLE, BING_MAPS).'
+        `Serving protocol of an external layer. The supported values come from the shared imagery protocol list (${BASEMAP_SUPPORTED_PROTOCOLS.join(', ')}).`
       ),
     name: z.string().refine((value) => value.trim().length > 0, { message: 'details.name must not be empty' }),
     url: z.string().refine((value) => value.trim().length > 0, { message: 'details.url must not be empty' }),
