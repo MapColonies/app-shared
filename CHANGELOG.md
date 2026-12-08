@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.2.9](https://github.com/MapColonies/app-shared/compare/v0.2.8...v0.2.9) (2026-12-08)
+
+
+### Bug Fixes
+
+* sniffing and basemapId generation ([#28](https://github.com/MapColonies/app-shared/issues/28)) ([3da44dd](https://github.com/MapColonies/app-shared/commit/3da44ddc1cd3afb5c16505661b0eacfe5849a86d))
+
 ### [0.2.8](https://github.com/MapColonies/app-shared/compare/v0.2.7...v0.2.8) (2026-12-02)
 
 
