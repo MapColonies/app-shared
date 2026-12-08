@@ -15,6 +15,13 @@
       "import": "./dist/node/index.js"
     }
   },
+  "typesVersions": {
+    "*": {
+      "node": [
+        "./dist/node/index.d.ts"
+      ]
+    }
+  },
   "scripts": {
     "test": "jest --config=./tests/configurations/jest.config.js",
     "format": "prettier --check .",
