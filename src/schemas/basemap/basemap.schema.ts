@@ -20,7 +20,7 @@ const BasemapLayerBaseSchema = z.object({
 export const BasemapThumbnailSchema = z
   .object({
     url: z.string().refine((value) => value.trim().length > 0, {
-      message: 'thumbnail.url must not be empty - upload a thumbnail via POST /basemaps/thumbnails first',
+      message: 'thumbnail.url must not be empty',
     }),
   })
   .describe(
