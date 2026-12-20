@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.2.10](https://github.com/MapColonies/app-shared/compare/v0.2.9...v0.2.10) (2026-12-20)
+
+
+### Bug Fixes
+
+* revert image sniffing ([#30](https://github.com/MapColonies/app-shared/issues/30)) ([ec974af](https://github.com/MapColonies/app-shared/commit/ec974afbe4a30e16d9af0e15f5a3a169c80a6d40))
+
 ### [0.2.9](https://github.com/MapColonies/app-shared/compare/v0.2.8...v0.2.9) (2026-12-08)
 
 
