@@ -20,8 +20,6 @@ app-shared/
 │  │  └─ common/       # Cross-domain enums
 │  ├─ schemas/         # Zod validation schemas (+ inferred types)
 │  │  └─ basemap/      # Basemap-related schemas
-│  ├─ utils/           # Runtime-agnostic helpers (Node.js and browsers)
-│  │  └─ common/
 │  └─ node/            # Node.js-only helpers, published as `@map-colonies/app-shared/node`
 │     └─ utils/
 └─ [Configuration files]
@@ -31,7 +29,7 @@ app-shared/
 
 | Import                            | Runtime           | Contents                                              |
 | --------------------------------- | ----------------- | ----------------------------------------------------- |
-| `@map-colonies/app-shared`        | Node.js + browser | Enums, Zod schemas and inferred types, `src/utils/**`  |
+| `@map-colonies/app-shared`        | Node.js + browser | Enums, Zod schemas and inferred types                  |
 | `@map-colonies/app-shared/node`   | Node.js only      | `src/node/**` - helpers that need Node.js built-ins    |
 
 The root entry point must stay free of Node.js built-ins: it is bundled into browser applications
