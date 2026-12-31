@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.2.11](https://github.com/MapColonies/app-shared/compare/v0.2.10...v0.2.11) (2026-12-31)
+
+
+### Features
+
+* add basemaps utils (MAPCO-13341) ([#31](https://github.com/MapColonies/app-shared/issues/31)) ([b30dfc5](https://github.com/MapColonies/app-shared/commit/b30dfc5d3d84c2db9c7e60b6a1e02b513f22f623))
+
 ### [0.2.10](https://github.com/MapColonies/app-shared/compare/v0.2.9...v0.2.10) (2026-12-20)
 
 
