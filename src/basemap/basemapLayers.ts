@@ -1,4 +1,4 @@
-import type { IMetadataCommonModel } from '@map-colonies/types';
+import { ProtocolType, type IMetadataCommonModel } from '@map-colonies/types';
 import { ResourceResolutionStatus } from '../enums/basemap/resourceResolutionStatus';
 import { SourceType } from '../enums/common/metadata/sourceType';
 import type { Basemap, BasemapLayerOutput } from '../schemas/basemap/basemap.schema';
@@ -10,8 +10,8 @@ import type {
   RasterUniqueness,
 } from '../schemas/basemap/basemapLayerSource.schema';
 
-const WMTS_PROTOCOL = 'WMTS';
-const WMS_PROTOCOL = 'WMS';
+const WMTS_PROTOCOL = ProtocolType.WMTS;
+const WMS_PROTOCOL = ProtocolType.WMS;
 
 const findCurrentBasemap = <TBasemap extends Partial<Pick<Basemap, 'isCurrent'>>>(basemaps: readonly TBasemap[]): TBasemap | undefined => {
   const current = basemaps.find((basemap) => {

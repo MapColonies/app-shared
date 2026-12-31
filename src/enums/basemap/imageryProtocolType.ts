@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/naming-convention */
-import { OGC_ImageryProtocolType, PROPRIETARY_ImageryProtocolType } from '@map-colonies/types';
+// Deep path: the package root also loads its EPSG enums, which browser bundles of the basemap entry must not pull in
+import { OGC_ImageryProtocolType, PROPRIETARY_ImageryProtocolType } from '@map-colonies/types/dist/enums/common/metadata/protocolType';
 
 /**
  * The imagery-serving protocols a basemap's external layers actually support - hand-picked out of
