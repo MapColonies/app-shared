@@ -1,0 +1,6 @@
+{
+  "name": "@map-colonies/app-shared/basemap",
+  "private": true,
+  "main": "../dist/basemap/index.js",
+  "types": "../dist/basemap/index.d.ts"
+}
