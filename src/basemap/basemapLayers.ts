@@ -1,4 +1,5 @@
-import { ProtocolType, type IMetadataCommonModel } from '@map-colonies/types';
+import type { IMetadataCommonModel } from '@map-colonies/types';
+import { ProtocolType } from '@map-colonies/types/dist/enums/common/metadata/protocolType';
 import { ResourceResolutionStatus } from '../enums/basemap/resourceResolutionStatus';
 import { SourceType } from '../enums/common/metadata/sourceType';
 import type { Basemap, BasemapLayerOutput } from '../schemas/basemap/basemap.schema';
