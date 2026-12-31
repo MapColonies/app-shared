@@ -13,12 +13,20 @@
       "types": "./dist/node/index.d.ts",
       "require": "./dist/node/index.js",
       "import": "./dist/node/index.js"
+    },
+    "./basemap": {
+      "types": "./dist/basemap/index.d.ts",
+      "require": "./dist/basemap/index.js",
+      "import": "./dist/basemap/index.js"
     }
   },
   "typesVersions": {
     "*": {
       "node": [
         "./dist/node/index.d.ts"
+      ],
+      "basemap": [
+        "./dist/basemap/index.d.ts"
       ]
     }
   },
@@ -51,7 +59,8 @@
     "node": ">=24.0.0"
   },
   "files": [
-    "dist/**/*"
+    "dist/**/*",
+    "basemap/package.json"
   ],
   "homepage": "https://github.com/MapColonies/app-shared#readme",
   "publishConfig": {
